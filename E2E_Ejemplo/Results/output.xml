@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-04-20T18:05:09.156509" rpa="false" schemaversion="5">
+<suite id="s1" name="E2E" source="C:\Users\katia\PycharmProjects\E2E_Ejemplo\Tests\E2E.robot">
+<test id="s1-t1" name="TC_001 E2E Compra" line="7">
+<kw name="Abrir navegador" owner="Keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-04-20T18:05:09.299062" level="INFO">${prefs} = {'credentials_enable_service': False, 'profile.password_manager_enabled': False, 'profile.password_manager_leak_detection': False}</msg>
+<var>${prefs}</var>
+<arg>credentials_enable_service=${False}</arg>
+<arg>profile.password_manager_enabled=${False}</arg>
+<arg>profile.password_manager_leak_detection=${False}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-04-20T18:05:09.298686" elapsed="0.000403"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-04-20T18:05:09.300809" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001E0F44A0590&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-04-20T18:05:09.299185" elapsed="0.001656"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_experimental_option</arg>
+<arg>prefs</arg>
+<arg>${prefs}</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-04-20T18:05:09.300920" elapsed="0.000179"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:09.301342" level="INFO">Opening browser 'Chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<msg time="2026-04-20T18:05:09.368387" level="WARN">The chromedriver version (146.0.7680.165) detected in PATH at C:\bin\chromedriver.exe might not be compatible with the detected chrome version (147.0.7727.56); currently, chromedriver 147.0.7727.57 is recommended for chrome 147.*, so it is advised to delete the driver in PATH and retry</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-04-20T18:05:09.301179" elapsed="1.037299"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.338626" elapsed="0.022421"/>
+</kw>
+<status status="PASS" start="2026-04-20T18:05:09.298072" elapsed="1.063080"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.370390" level="INFO">Current page contains text 'Swag Labs'.</msg>
+<arg>Swag Labs</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.361528" elapsed="0.008941"/>
+</kw>
+<kw name="Login" owner="Keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.371531" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.371243" elapsed="0.063791"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.435395" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2026-04-20T18:05:10.454483" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.435187" elapsed="0.047745"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.483356" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.483132" elapsed="0.063902"/>
+</kw>
+<arg>${valid_user}</arg>
+<arg>${valid_pwd}</arg>
+<status status="PASS" start="2026-04-20T18:05:10.370946" elapsed="0.176347"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.554832" level="INFO">Current page contains element 'xpath=//span[@class='title']'.</msg>
+<arg>xpath=//span[@class='title']</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.548308" elapsed="0.006595"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.555825" level="INFO">Clicking element 'xpath=(//img[@class='inventory_item_img'])[5]'.</msg>
+<arg>xpath=(//img[@class='inventory_item_img'])[5]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.555613" elapsed="0.049297"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.616136" level="INFO">Current page contains element 'id=back-to-products'.</msg>
+<arg>id=back-to-products</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.605205" elapsed="0.011007"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.616777" level="INFO">Clicking button 'name=add-to-cart'.</msg>
+<arg>name=add-to-cart</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.616506" elapsed="0.043551"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.666699" level="INFO">Current page contains element 'css=span[class='shopping_cart_badge']'.</msg>
+<arg>css=span[class='shopping_cart_badge']</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.660349" elapsed="0.006429"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.667209" level="INFO">Clicking element 'css=a[class='shopping_cart_link']'.</msg>
+<arg>css=a[class='shopping_cart_link']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.667035" elapsed="0.034402"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.708747" level="INFO">Current page contains text 'Sauce Labs Onesie'.</msg>
+<arg>Sauce Labs Onesie</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.701786" elapsed="0.007035"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.709304" level="INFO">Clicking button 'id=checkout'.</msg>
+<arg>id=checkout</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.709132" elapsed="0.041148"/>
+</kw>
+<kw name="Checkout" owner="Keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.751260" level="INFO">Typing text 'Juan' into text field 'id=first-name'.</msg>
+<arg>id=first-name</arg>
+<arg>${nombre}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.751034" elapsed="0.043748"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.795176" level="INFO">Typing text 'Lopez' into text field 'id=last-name'.</msg>
+<arg>id=last-name</arg>
+<arg>${apellido}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.794965" elapsed="0.059393"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.854674" level="INFO">Typing text '12345' into text field 'id=postal-code'.</msg>
+<arg>id=postal-code</arg>
+<arg>${cp}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.854495" elapsed="0.046083"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.900928" level="INFO">Clicking button 'id=continue'.</msg>
+<arg>id=continue</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.900719" elapsed="0.041266"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.942272" level="INFO">Clicking button 'id=finish'.</msg>
+<arg>id=finish</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.942122" elapsed="0.040076"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-04-20T18:05:10.989420" level="INFO">Current page contains text 'Thank you for your order!'.</msg>
+<arg>Thank you for your order!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.982339" elapsed="0.007154"/>
+</kw>
+<status status="PASS" start="2026-04-20T18:05:10.750812" elapsed="0.238751"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-04-20T18:05:10.990108" elapsed="2.105419"/>
+</kw>
+<status status="PASS" start="2026-04-20T18:05:09.297643" elapsed="3.798149"/>
+</test>
+<status status="PASS" start="2026-04-20T18:05:09.157582" elapsed="3.946030"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="E2E" id="s1" pass="1" fail="0" skip="0">E2E</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-04-20T18:05:09.368387" level="WARN">The chromedriver version (146.0.7680.165) detected in PATH at C:\bin\chromedriver.exe might not be compatible with the detected chrome version (147.0.7727.56); currently, chromedriver 147.0.7727.57 is recommended for chrome 147.*, so it is advised to delete the driver in PATH and retry</msg>
+</errors>
+</robot>
